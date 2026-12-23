@@ -1,42 +1,146 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #121212;
-    color: #f0f0f0;
-  }
-  
-  .container {
-    display: flex;
-    min-height: 100vh;
-  }
-  
-  .sidebar {
-    width: 280px;
-    padding: 20px;
-    background-color: #1e1e1e;
-    text-align: center;
-  }
-  
-  .profile-img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-  }
-  
-  .sidebar a {
-    color: #4ea8de;
-    text-decoration: none;
-  }
-  
-  .main-content {
-    flex: 1;
-    padding: 40px;
-  }
-  
-  h2 {
-    color: #ffffff;
-    margin-top: 30px;
-    border-bottom: 1px solid #444;
-    padding-bottom: 5px;
-  }
-  
+:root {
+  --ink: #152037;
+  --body: #38465a;
+  --quiet: #58687c;
+  --blue: #1b54b4;
+  --line: #dbe2eb;
+  --pale: #eff5ff;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--body);
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, ul {margin: 0}
+nav, main, footer {width: min(936px, 89%); margin: auto}
+a {color: var(--blue); text-decoration: none; text-underline-offset: 4px}
+a:hover {text-decoration: underline}
+a:focus-visible {outline: 3px solid #5b8dea; outline-offset: 4px}
+svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round}
+.skip {position: absolute; top: -90px; padding: 10px; background: white}
+.skip:focus {top: 0}
+.contact .print-only {display: none}
+header {border-bottom: 1px solid var(--line)}
+nav, .brand, .cv, .contact, .contact a, .resources, .heading, .venue, .watch, footer {display: flex; align-items: center}
+nav {height: 74px; gap: clamp(16px, 3vw, 33px); font-size: .92rem; font-weight: 500}
+nav a, .contact a {color: var(--body)}
+nav a:hover, .contact a:hover, h3 a:hover {color: var(--blue)}
+.brand {margin-right: auto; gap: 9px; color: var(--ink); font-size: 1.09rem; font-weight: 700; letter-spacing: -.035em}
+.brand:hover, .cv:hover, .figure:hover {text-decoration: none}
+.cv {border: 1px solid #c3d4f1; padding: 5px 13px; border-radius: 7px; color: var(--blue); font-weight: 600; gap: 7px}
+.cv:hover {background: var(--pale)}
+.cv svg {width: 15px}
+section, #background {scroll-margin-top: 24px}
+h1, h2, h3, strong {color: var(--ink)}
+h1 {font-size: clamp(2.7rem, 5vw, 3.5rem); line-height: 1.13; letter-spacing: -.055em; margin: 0 0 14px}
+h1 span {display: inline-block; margin-left: 6px; color: var(--quiet); font: 400 .42em/1.3 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing: -.035em; vertical-align: .13em}
+h2 {font-size: 1.58rem; line-height: 1.28; letter-spacing: -.035em}
+h3 {font-size: 1.075rem; line-height: 1.4; letter-spacing: -.015em}
+h3 a {color: inherit}
+#about {display: grid; grid-template-columns: 1fr 23%; grid-template-rows: auto auto; column-gap: 8%; align-items: center; padding: 58px 0 0}
+.portrait {grid-area: 1 / 2 / 3 / 3; width: 100%; height: auto; border-radius: 14px; background: #f6f6f5}
+.role {font-size: 1.14rem; font-weight: 600; color: var(--ink); line-height: 1.4}
+.school {color: var(--quiet); margin-top: 1px}
+.bio {margin-top: 19px; text-wrap: pretty}
+.bio p + p {margin-top: 9px}
+.contact {gap: 12px 26px; flex-wrap: wrap; margin-top: 22px; font-size: .93rem; font-weight: 500}
+.contact a {gap: 7px}
+.contact svg {color: var(--blue)}
+#papers, #projects, #background {margin-top: 50px}
+#pub-title, .heading, #background h2 {border-bottom: 1px solid var(--line); padding-bottom: 13px}
+.heading, footer {justify-content: space-between}
+.external, footer {font-size: .88rem}
+.paper {display: grid; grid-template-columns: 31% 1fr; align-items: center; gap: 4%; margin-top: 24px}
+.figure {display: grid; justify-items: center; align-content: center; gap: 9px; padding: 10px 0; border: 1px solid var(--line); border-radius: 12px; width: 100%; background: #fff}
+.map {position: relative; width: 94%; aspect-ratio: 611 / 296; overflow: hidden}
+.map img {position: absolute; width: calc(4186 / 611 * 100%); height: auto; left: calc(-3314 / 611 * 100%); top: calc(-1070 / 296 * 100%)}
+.watch {gap: 5px; font-size: .81rem; font-weight: 600}
+.watch svg {width: 14px}
+.figure:hover {border-color: #86aae2}
+.figure:hover .watch {text-decoration: underline}
+.venue {gap: 10px; font-size: .84rem; color: var(--quiet); line-height: 1.32}
+.venue strong {display: inline-block; font-size: .78rem; letter-spacing: .02em; color: var(--blue); padding: 4px 8px; background: var(--pale); border-radius: 4px; white-space: nowrap}
+.paper h3 {font-size: 1.29rem; letter-spacing: -.023em; line-height: 1.32; margin: 10px 0 8px; text-wrap: balance}
+.authors, .projects p, .entry p {font-size: .95rem; line-height: 1.55; text-wrap: pretty}
+.authors strong {white-space: nowrap; text-decoration: underline; text-underline-offset: 3px}
+sup {line-height: 0}
+.note {font-size: .79rem; color: var(--quiet); margin-top: 2px}
+.resources {margin-top: 12px; gap: 8px 20px; font-size: .93rem; font-weight: 600; flex-wrap: wrap}
+.resources a::after {content: "↗"; margin-left: 3px; font-size: .8em; font-weight: 400}
+.projects {padding: 0; list-style: none}
+.projects li {display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 22px 0}
+.projects li + li {border-top: 1px solid #e8ecf2}
+.symbol {display: grid; place-items: center; width: 54px; height: 54px; color: var(--blue); background: var(--pale); border-radius: 12px}
+.symbol svg {width: 34px; height: 34px}
+.projects p, .entry p {margin-top: 4px}
+.date, .status {font-size: .87rem; font-weight: 400; color: var(--quiet); font-variant-numeric: tabular-nums; letter-spacing: normal}
+.status {color: var(--blue)}
+#background {display: grid; grid-template-columns: 1fr 1fr; gap: 7%; margin-top: 30px}
+.entry {margin-top: 21px}
+.entry h3 {display: flex; justify-content: space-between; align-items: baseline; gap: 8px; text-wrap: balance}
+.entry span {flex-shrink: 0}
+footer {margin-top: 54px; padding: 21px 0 28px; border-top: 1px solid var(--line); color: var(--quiet)}
+@media (max-width: 810px) {
+  #about {column-gap: 5%; grid-template-columns: 1fr 26%}
+  #background {grid-template-columns: 1fr; gap: 32px}
+  .paper {grid-template-columns: 32% 1fr}
+  .paper h3 {font-size: 1.14rem}
+}
+@media screen and (max-width: 670px) {
+  nav {font-size: .85rem; height: 60px; gap: 4vw}
+  .brand span {display: none}
+  .brand img {width: 28px}
+  .cv {gap: 4px; padding: 4px 8px}
+  #about {padding-top: 34px; grid-template-columns: 1fr 25%; gap: 19px 3%}
+  .portrait {grid-area: 1 / 2; border-radius: 9px}
+  .bio {grid-column: 1 / -1; margin: 0}
+  h1 {font-size: clamp(1.68rem, 7.6vw, 2.4rem); margin-bottom: 8px}
+  h1 span {margin-left: 2px; font-size: .47em}
+  h2 {font-size: 1.32rem}
+  .role, .school {font-size: clamp(.78rem, 3vw, 1rem)}
+  .contact {gap: 10px 18px; font-size: .84rem; margin-top: 17px}
+  .contact svg {width: 16px}
+  #papers, #projects, #background {margin-top: 36px}
+  .paper {grid-template-columns: 1fr; gap: 19px; margin-top: 18px}
+  .map {max-width: 275px}
+  .venue {font-size: .78rem}
+  .resources {column-gap: 14px; font-size: .86rem}
+  .projects li {grid-template-columns: auto 1fr; gap: 5px 13px; padding: 19px 0}
+  .symbol {align-self: start; width: 40px; height: 40px; border-radius: 9px}
+  .symbol svg {width: 27px; height: 27px}
+  .projects .date {grid-column: 2}
+  .entry h3, .projects h3 {font-size: 1rem}
+  .external, .date, .status {font-size: .8rem}
+}
+@media screen and (max-width: 395px) {
+  nav {gap: 3vw; font-size: .79rem}
+  .contact a:first-child {flex-basis: 100%}
+  .entry h3 {flex-wrap: wrap; gap: 3px 8px}
+  .cv svg {display: none}
+}
+@page {size: A4; margin: 17mm 17mm 14mm}
+@media print {
+  :root {font-size: 10.7pt; line-height: 1.43; print-color-adjust: exact}
+  header, footer, .portrait, .figure, .symbol, .skip, .contact svg, .resources a::after {display: none}
+  main {width: 100%}
+  .contact .print-only {display: inline}
+  #about, .paper {display: block; padding: 0}
+  h1 {font-size: 28pt; margin-bottom: 6px}
+  h2 {font-size: 15pt}
+  .school, .role {display: inline; font-size: 11pt}
+  .school::before {content: " · "}
+  .contact {margin-top: 8px; font-size: 9.8pt; gap: 18px}
+  .contact a {color: var(--blue)}
+  #papers, #projects, #background {margin-top: 23px}
+  #pub-title, .heading, #background h2 {padding-bottom: 5px}
+  .bio, .paper, .entry {margin-top: 12px}
+  .bio p + p {margin-top: 5px}
+  .paper h3 {margin: 6px 0; font-size: 12pt}
+  .resources {margin-top: 4px}
+  .projects li {grid-template-columns: 1fr auto; gap: 10px; padding: 12px 0}
+  .projects li:last-child {padding-bottom: 0}
+  .projects p, .entry p {margin-top: 2px}
+  #background {grid-template-columns: 1fr 1fr; gap: 5%}
+  .entry h3 {display: block}
+  .entry span {display: block}
+  .entry h3, .projects h3 {font-size: 11pt}
+  .entry p, .projects p, .authors {font-size: 10.2pt}
+}
