@@ -65,12 +65,30 @@ sup {line-height: 0}
 .note {font-size: .79rem; color: var(--quiet); margin-top: 2px}
 .resources {margin-top: 12px; gap: 8px 20px; font-size: .93rem; font-weight: 600; flex-wrap: wrap}
 .resources a::after {content: "↗"; margin-left: 3px; font-size: .8em; font-weight: 400}
-.projects {padding: 0; list-style: none}
-.projects li {display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 22px 0}
-.projects li + li {border-top: 1px solid #e8ecf2}
-.symbol {display: grid; place-items: center; width: 54px; height: 54px; color: var(--blue); background: var(--pale); border-radius: 12px}
-.symbol svg {width: 34px; height: 34px}
-.projects p, .entry p {margin-top: 4px}
+.projects {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; padding: 24px 0 0}
+.projects li {display: flex; flex-direction: column; min-width: 0}
+.preview {
+  position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; margin-bottom: 15px;
+  background: #05070a; border-radius: 10px; overflow: hidden;
+}
+.preview video, .preview img {display: block; width: 100%; height: 100%; object-fit: contain}
+.preview.diagram {border: 1px solid var(--line); background: white; cursor: zoom-in}
+.preview.diagram:hover {border-color: #86aae2}
+.preview button {
+  position: absolute; bottom: 7px; right: 7px; display: grid; place-items: center;
+  width: 32px; height: 32px; cursor: pointer; border-radius: 50%;
+  color: white; background: rgb(10 17 29 / 78%); border: 1px solid rgb(255 255 255 / 55%);
+}
+.preview button::before {content: ""; width: 4px; height: 11px; border-inline: 3px solid}
+.preview button.paused::before {width: 0; height: 0; margin-left: 3px; border: 6px solid transparent; border-left: 10px solid; border-right: 0}
+.preview button:hover {background: var(--blue)}
+.preview button:focus-visible {outline: 2px solid white; outline-offset: 2px}
+.projects p {margin: 5px 0 10px}
+.projects .date {margin-top: auto}
+.media-credit {margin-top: 15px; font-size: .79rem; color: var(--quiet)}
+.media-credit a {color: inherit; text-decoration: underline}
+.media-credit a:hover {color: var(--blue)}
+.entry p {margin-top: 4px}
 .date, .status {font-size: .87rem; font-weight: 400; color: var(--quiet); font-variant-numeric: tabular-nums; letter-spacing: normal}
 .status {color: var(--blue)}
 #background {display: grid; grid-template-columns: 1fr 1fr; gap: 7%; margin-top: 30px}
@@ -103,10 +121,9 @@ footer {margin-top: 54px; padding: 21px 0 28px; border-top: 1px solid var(--line
   .map {max-width: 275px}
   .venue {font-size: .78rem}
   .resources {column-gap: 14px; font-size: .86rem}
-  .projects li {grid-template-columns: auto 1fr; gap: 5px 13px; padding: 19px 0}
-  .symbol {align-self: start; width: 40px; height: 40px; border-radius: 9px}
-  .symbol svg {width: 27px; height: 27px}
-  .projects .date {grid-column: 2}
+  .projects {grid-template-columns: 1fr; gap: 28px; padding-top: 18px}
+  .preview {margin-bottom: 12px}
+  .projects p {margin: 4px 0 6px}
   .entry h3, .projects h3 {font-size: 1rem}
   .external, .date, .status {font-size: .8rem}
 }
@@ -119,7 +136,7 @@ footer {margin-top: 54px; padding: 21px 0 28px; border-top: 1px solid var(--line
 @page {size: A4; margin: 17mm 17mm 14mm}
 @media print {
   :root {font-size: 10.7pt; line-height: 1.43; print-color-adjust: exact}
-  header, footer, .portrait, .figure, .symbol, .skip, .contact svg, .resources a::after {display: none}
+  header, footer, .portrait, .figure, .preview, .media-credit, .skip, .contact svg, .resources a::after {display: none}
   main {width: 100%}
   .contact .print-only {display: inline}
   #about, .paper {display: block; padding: 0}
@@ -135,7 +152,10 @@ footer {margin-top: 54px; padding: 21px 0 28px; border-top: 1px solid var(--line
   .bio p + p {margin-top: 5px}
   .paper h3 {margin: 6px 0; font-size: 12pt}
   .resources {margin-top: 4px}
-  .projects li {grid-template-columns: 1fr auto; gap: 10px; padding: 12px 0}
+  .projects {display: block; padding: 0}
+  .projects li {display: grid; grid-template-columns: 1fr auto; padding: 12px 0}
+  .projects .date {grid-area: 1 / 2}
+  .projects p {grid-column: 1 / -1; margin: 0}
   .projects li:last-child {padding-bottom: 0}
   .projects p, .entry p {margin-top: 2px}
   #background {grid-template-columns: 1fr 1fr; gap: 5%}
