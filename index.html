@@ -7,7 +7,7 @@
   <meta name="description" content="Jaeik Hwang (황재익), M.S. student at LAIR, Sungkyunkwan University. Research in LiDAR and visual SLAM, Gaussian splatting, and 3D reconstruction.">
   <link rel="canonical" href="https://jaeik-hwang.github.io/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6ac3cf51">
+  <link rel="stylesheet" href="style.css?v=608b3cc7">
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to profile</a>
@@ -42,11 +42,17 @@
     <section id="papers" aria-labelledby="pub-title">
       <h2 id="pub-title">Publications</h2>
       <article class="paper">
-        <a class="figure" href="https://www.youtube.com/watch?v=NsbvDb8hZbA" aria-label="Watch the LiDAR Gaussian Splatting SLAM video on YouTube">
-          <!-- Show the 2D GS map panel of the authors' original system overview. -->
-          <span class="map"><img src="lidar-gs.png" alt="LiDAR reconstruction of a courtyard represented by 2D Gaussians" width="4186" height="1468"></span>
-          <span class="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></svg>Watch video</span>
-        </a>
+        <div class="figure">
+          <a class="paper-media" href="https://www.youtube.com/watch?v=NsbvDb8hZbA" aria-label="Watch the LiDAR Gaussian Splatting SLAM video on YouTube">
+            <span class="map"><img src="lidar-gs.png" alt="LiDAR reconstruction of a courtyard represented by 2D Gaussians" width="4186" height="1468"></span>
+            <img class="paper-gif" hidden width="960" height="540" alt="Real-time LiDAR Gaussian Splatting SLAM demo"
+                 data-src="https://github.com/Lab-of-AI-and-Robotics/GS-SLAM-Family/raw/main/gif/ProjectPageVideo-lidar.gif">
+          </a>
+          <div class="paper-actions">
+            <button type="button" hidden>Play GIF</button>
+            <a class="watch" href="https://www.youtube.com/watch?v=NsbvDb8hZbA"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></svg>Watch video</a>
+          </div>
+        </div>
         <div>
           <p class="venue"><strong>ECCV 2026</strong> European Conference on Computer Vision</p>
           <h3><a href="https://doi.org/10.1007/978-3-032-37595-7_34">Real-Time LiDAR Gaussian Splatting SLAM via Geometry-Aware Covariance Coupling</a></h3>
@@ -100,7 +106,7 @@
           <span class="date">Jan 2026 – Nov 2026</span>
         </li>
       </ul>
-      <script src="previews.js" defer></script>
+      <script src="previews.js?v=4799a107" defer></script>
     </section>
 
     <div id="background">

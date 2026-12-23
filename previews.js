@@ -45,3 +45,45 @@ for (const video of document.querySelectorAll('.preview video')) {
   video.after(button);
   observer.observe(video);
 }
+
+// The lab hosts the full 160 MB GIF on Git LFS. Only request it when visible.
+const demo = document.querySelector('.paper-gif');
+if (demo) {
+  const toggle = document.querySelector('.paper-actions button');
+  const lowData = matchMedia('(prefers-reduced-data: reduce)');
+  const connection = navigator.connection;
+  const limitData = () => reducedMotion.matches || lowData.matches || connection?.saveData;
+
+  function displayGif(show) {
+    if (show) {
+      if (!demo.hasAttribute('src')) demo.src = demo.dataset.src;
+    } else if (!demo.complete) {
+      demo.removeAttribute('src');
+    }
+    demo.hidden = !show;
+    toggle.textContent = show ? 'Stop GIF' : 'Play GIF';
+    toggle.title = show ? 'Show still image' : 'Play project GIF (160 MB)';
+  }
+
+  demo.addEventListener('error', () => {
+    if (!demo.hasAttribute('src')) return;
+    demo.removeAttribute('src');
+    displayGif(false);
+    toggle.hidden = true;
+  });
+  toggle.addEventListener('click', () => displayGif(demo.hidden));
+  const onPreferenceChange = () => {
+    if (limitData()) displayGif(false);
+  };
+  reducedMotion.addEventListener('change', onPreferenceChange);
+  lowData.addEventListener('change', onPreferenceChange);
+  connection?.addEventListener('change', onPreferenceChange);
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    toggle.hidden = false;
+    displayGif(!limitData());
+  });
+  observer.observe(demo.parentElement);
+}
